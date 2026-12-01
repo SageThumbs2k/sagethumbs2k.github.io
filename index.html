@@ -1927,7 +1927,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
         <p><button type="button" class="btn btn-ghost btn-sm" id="quote-open" aria-haspopup="dialog" aria-controls="quote">Request a quote</button></p>
       </div>
     </div>
-    <p class="cmp-note reveal">One key per PC is emailed to the address you used at checkout, usually within a few minutes. Check your spam or junk folder; if it is not there, tell us through Send feedback in the app's About box. A subscription licenses a PC for as long as it is paid; it is not a one-time purchase. Prices in USD, tax added at checkout. Manage or cancel at <a href="https://go.lunarwerx.com/sagethumbs/manage" target="_blank" rel="noopener">go.lunarwerx.com/sagethumbs/manage</a>.</p>
+    <p class="cmp-note reveal">One key per PC is emailed to your checkout address; if missing, check spam or use Send feedback in the app's About box. A subscription licenses a PC while paid. Prices in USD, plus tax. Cancel at <a href="https://go.lunarwerx.com/sagethumbs/manage" target="_blank" rel="noopener">go.lunarwerx.com/sagethumbs/manage</a>.</p>
   </div>
 </section>
 <script>
@@ -2243,7 +2243,6 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
 (function(){
   var REPO = "https://github.com/LunarWerxs/SageThumbs-2k";
   var DEFAULT_KEY = "setup-x64";
-  var MODE = "winarch";   // "os": Windows/macOS/Linux; "winarch": one OS, x64 vs ARM64
   function files(v){ return {
       "setup-x64": "SageThumbs2K-Setup-" + v + ".exe",
       "setup-arm64": "SageThumbs2K-Setup-" + v + "-arm64.exe",
@@ -2251,21 +2250,13 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       "zip-arm64": "SageThumbs2K-Portable-" + v + "-arm64.zip"
   }; }
   var LABEL = {
-      "setup-x64": { text: "Download", mark: "win", sub: "Windows 11 & 10 · 64-bit", aria: "Windows 11 and 10, 64-bit" },
-      "setup-arm64": { text: "Download", mark: "win", sub: "Windows 11 & 10 · ARM64", aria: "Windows 11 and 10, ARM64" }
+      "setup-x64": { sub: "Windows 11 & 10 · 64-bit", aria: "Windows 11 and 10, 64-bit" },
+      "setup-arm64": { sub: "Windows 11 & 10 · ARM64", aria: "Windows 11 and 10, ARM64" }
   };
-  /* tile -> which asset key to hand over; arm/x86 refine it where a build exists. */
-  var PICK = {
-      "x64": { def: "setup-x64" },
-      "arm64": { def: "setup-arm64" }
-  };
+  /* tile -> which asset key to hand over. */
+  var PICK = { "x64": "setup-x64", "arm64": "setup-arm64" };
 
-  var state = { version: null, tile: null, key: null, urls: {} };
-  (function(){   // the version already on the page, read off a download href
-    var a = document.querySelector("a[data-dl]");
-    var m = a && (a.getAttribute("href") || "").match(/\/download\/v(\d+\.\d+\.\d+[^\/]*)\//);
-    if (m) state.version = m[1];
-  })();
+  var state = { tile: null, key: null, urls: {} };
 
   /* Android says Linux and iPadOS says Mac, and there is no build for either, so
      both leave the tile null and the default stands; ChromeOS too. */
@@ -2274,23 +2265,10 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
     var p  = (navigator.userAgentData && navigator.userAgentData.platform) || "";
     if (/Android|iPhone|iPad|iPod|CrOS/i.test(ua)) return null;
     var win = /win/i.test(p) || /Windows/i.test(ua);
-    if (MODE === "winarch") return win ? (/\b(?:ARM64|aarch64)\b/i.test(ua) ? "arm64" : "x64") : null;
-    if (/mac/i.test(p)   || /Mac OS X|Macintosh/i.test(ua)) return "mac";
-    if (/linux/i.test(p) || /Linux/i.test(ua))              return "linux";
-    return win ? "win" : null;
+    return win ? (/\b(?:ARM64|aarch64)\b/i.test(ua) ? "arm64" : "x64") : null;
   }
-  function pick(tile, arm){
-    var p = PICK[tile]; if (!p) return null;
-    if (arm === true  && p.arm) return p.arm;
-    if (arm === false && p.x86) return p.x86;
-    return p.def;
-  }
-  function urlFor(key){
-    if (state.urls[key]) return state.urls[key];              // the release said so
-    if (!state.version) return null;                          // leave the baked-in href alone
-    var f = files(state.version)[key];
-    return f ? REPO + "/releases/download/v" + state.version + "/" + f : null;
-  }
+  /* Only a URL the release lists replaces a baked-in href; a missing asset keeps its link. */
+  function urlFor(key){ return state.urls[key] || null; }
   function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
 
   /* Idempotent: runs on load, again when client hints answer, again when the API does. */
@@ -2300,9 +2278,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       a.setAttribute("data-dl", key);
       a.setAttribute("aria-label", "Download SageThumbs 2K for " + L.aria);
     });
-    all(".js-dl-label").forEach(function(el){ el.textContent = L.text; });
-    all(".js-dl-arch").forEach(function(el){ if (L.sub) el.textContent = L.sub; });
-    all(".js-dl-mark use").forEach(function(u){ u.setAttribute("href", "#os-" + L.mark); });
+    all(".js-dl-arch").forEach(function(el){ el.textContent = L.sub; });
     all("a[data-dl]").forEach(function(a){ var h = urlFor(a.getAttribute("data-dl")); if (h) a.setAttribute("href", h); });
     all("[data-tile]").forEach(function(el){
       el.classList.toggle("is-you", state.tile !== null && el.getAttribute("data-tile") === state.tile);
@@ -2311,14 +2287,13 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
 
   try {
     state.tile = detectTile();
-    state.key  = pick(state.tile, null);
+    state.key  = PICK[state.tile] || null;
     render();
     var uad = navigator.userAgentData;
     if (state.tile && uad && typeof uad.getHighEntropyValues === "function") {
       uad.getHighEntropyValues(["architecture"]).then(function(h){
-        var arm = /arm/i.test((h && h.architecture) || "");
-        if (MODE === "winarch") { state.tile = arm ? "arm64" : "x64"; }
-        state.key = pick(state.tile, arm);
+        state.tile = /arm/i.test((h && h.architecture) || "") ? "arm64" : "x64";
+        state.key = PICK[state.tile];
         render();
       }).catch(function(){});
     }
@@ -2328,7 +2303,6 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
         if (!rel || !rel.tag_name) return;
         var bare = String(rel.tag_name).trim().replace(/^v/, "");
         if (!/^\d+\.\d+\.\d+/.test(bare)) return;   // never write a draft name into the page
-        state.version = bare;
         var want = files(bare);   // prefer the URL the release reports over a rebuilt filename
         (rel.assets || []).forEach(function(asset){
           Object.keys(want).forEach(function(k){ if (want[k] === asset.name && asset.browser_download_url) state.urls[k] = asset.browser_download_url; });
