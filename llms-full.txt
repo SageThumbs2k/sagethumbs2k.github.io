@@ -42,7 +42,7 @@ or AI agents that need a CLI or MCP tool to view formats they otherwise can't op
   license: thumbnails for every format, Explorer's preview pane, the right-click menu except
   its OCR items, the command line and every update, with no account. Supporter (home use) is
   US$2 a month or US$20 a year and adds Quick preview, the screenshot tool, OCR, settings sync
-  across PCs and the MCP server; each is free for 14 days from first use. Business (any PC used
+  across PCs and the MCP server; each is free for 14 days once you start its trial. Business (any PC used
   for paid work) is a subscription per Windows installation, US$5 a month or US$50 a year,
   licensed only while it is paid and not a one-time purchase. It includes every feature plus
   priority support. A 7-day trial starts by choosing Business when the installer asks, or, on a copy already installed for home use, under Settings > Licence > Start 7-day business trial. Yearly bought at https://go.lunarwerx.com/sagethumbs/buy, monthly at

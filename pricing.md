@@ -76,7 +76,7 @@ product: SageThumbs 2K
 price_personal_use: 0 USD (thumbnails, preview pane, right-click menu except OCR, CLI, updates)
 price_supporter_monthly: 2 USD per month (home use; Quick preview, screenshot tool, OCR, settings sync, MCP server)
 price_supporter_yearly: 20 USD per year (home use)
-supporter_trial: each of the five features free for 14 days from first use, no card, no sign-up
+supporter_trial: each of the five features free for 14 days once you start its trial, no card, no sign-up
 buy_url_supporter_yearly: https://go.lunarwerx.com/sagethumbs/support
 buy_url_supporter_monthly: https://go.lunarwerx.com/sagethumbs/support/monthly
 price_commercial_yearly: 50 USD per installation per year (subscription)
