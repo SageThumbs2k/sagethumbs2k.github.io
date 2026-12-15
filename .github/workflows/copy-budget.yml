@@ -26,6 +26,7 @@ on:
       - 'pricing.md'
       - 'docs/ABOUT.md'
       - 'site.webmanifest'
+      - 'VERSION'
       - 'scripts/sync-version.mjs'
       - '.github/workflows/copy-budget.yml'
   pull_request:

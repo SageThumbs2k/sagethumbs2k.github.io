@@ -160,6 +160,28 @@ function wrapLine(line, width, eol) {
  * in prose and every number in it comes from the same place.
  */
 const between = (re) => ({ re, render: (wall, _eol, _m, a, b) => `${a}${wall.total}${b}` });
+// The two score rows use the same counts as the format wall. Rank only
+// numeric cells. An unreported count is unknown, never zero.
+const comparisonRow = (key) => ({
+  re: new RegExp('<tr data-stat="' + key + '">[^\\r\\n]*?</tr>'),
+  render: (wall, _eol, row) => {
+    const value = key === 'total' ? wall.total : wall.groups.find(g => g.cat === key)?.count;
+    if (!Number.isInteger(value)) throw new Error('Missing format group ' + key);
+    const cell = /<td data-tool="([a-z])">(?:<b>)?(\d+)(?:<\/b><span class="cmp-star"[^>]*>★<\/span>)?<\/td>/g;
+    const numbers = [...row.matchAll(cell)];
+    if (!numbers.some(m => m[1] === 's') || numbers.length < 2) {
+      throw new Error('Missing comparison counts for ' + key);
+    }
+    const count = (tool, digits) => tool === 's' ? value : Number(digits);
+    const top = Math.max(...numbers.map(m => count(m[1], m[2])));
+    return row.replace(cell, (_match, tool, digits) => {
+      const n = count(tool, digits);
+      const star = '<span class="cmp-star" role="img" aria-label="Highest listed count">★</span>';
+      return '<td data-tool="' + tool + '">' + (n === top ? '<b>' + n + '</b>' + star : n) + '</td>';
+    });
+  },
+});
+
 const keyFacts = (wrap) => ({
   re: /- \d+ supported formats across \d+ categories:[\s\S]*?\.(?=\r?\n)/,
   render: (wall, eol) => {
@@ -176,7 +198,8 @@ const keyFacts = (wrap) => ({
 const COUNT_RULES = {
   'index.html': [
     between(/(<meta name="description" content="Explorer thumbnails for )\d+( file types)/),
-    between(/(<td>Yes, )\d+( formats<\/td>)/),
+    comparisonRow('total'),
+    comparisonRow('raw'),
   ],
   'llms.txt': [
     between(/(thumbnails for )\d+( file types Windows can't preview)/),
@@ -187,7 +210,7 @@ const COUNT_RULES = {
     between(/(Explorer thumbnails for )\d+( file types Windows can't preview)/),
     keyFacts(true),
     between(/(view any of the )\d+( formats as a real image)/),
-    between(/(maintained successor with )\d+( formats plus the toolkit)/),
+    between(/(SageThumbs 2K covers )\d+( formats in Explorer)/),
   ],
   'docs/ABOUT.md': [
     between(/(thumbnail extension for )\d+( file formats)/),
@@ -212,6 +235,9 @@ const COUNT_RULES = {
  * content these files describe last changed.
  */
 const VERSION_RULES = {
+  'VERSION': [
+    { re: /^\d+\.\d+\.\d+(?=\s*$)/, render: (v) => v },
+  ],
   'llms-full.txt': [
     { re: /(Last updated: )\d{4}-\d{2}-\d{2}(\. Current version: )\d+\.\d+\.\d+/,
       render: (v, d, _m, a, b) => `${a}${d}${b}${v}` },
@@ -376,20 +402,21 @@ async function main() {
   validateCategoryCount(page);
   const wall = wallCounts(page);
 
-  // Every file the count lives in, index.html first (it also carries the version and the
+  // Every file with counts or versions, index.html first (it also carries the
   // download links). A file is written only when something in it actually moved.
   const changed = [];
-  for (const [rel, rules] of Object.entries(COUNT_RULES)) {
+  const managed = new Set([...Object.keys(COUNT_RULES), ...Object.keys(VERSION_RULES)]);
+  for (const rel of managed) {
     const file = path.join(ROOT, rel);
     const before = fs.readFileSync(file, 'utf8');
     let after = rel === 'index.html' ? rewriteDownloads(rewrite(before, version), version, assets) : before;
-    after = rewriteCounts(after, rules, wall, rel);
+    if (COUNT_RULES[rel]) after = rewriteCounts(after, COUNT_RULES[rel], wall, rel);
     after = rewriteVersions(after, VERSION_RULES[rel], version, date, rel);
     assertNoStrayCounts(after, wall.total, rel);
     if (before === after) continue;
     // Say what moved. A silent "updated" tells nobody whether the rules still match what the
     // files look like today.
-    const versionsWere = [...before.matchAll(/(?:"softwareVersion"\s*:\s*"|Current version: |current_version: )(\d+\.\d+\.\d+)/g)].map((m) => m[1]);
+    const versionsWere = rel === 'VERSION' ? [before.trim()] : [...before.matchAll(/(?:"softwareVersion"\s*:\s*"|Current version: |current_version: )(\d+\.\d+\.\d+)/g)].map((m) => m[1]);
     const countsWere = [...before.matchAll(/\b(\d{3})\s+(?:file types|file formats|supported formats|formats)\b/g)].map((m) => m[1]);
     const notes = [];
     if (versionsWere.length) notes.push(`version ${[...new Set(versionsWere)].join(', ')} -> ${version}`);

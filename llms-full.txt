@@ -1,20 +1,18 @@
 # SageThumbs 2K
 
 > A crash-isolated Windows 11 (and Windows 10) shell extension that adds File
-> Explorer thumbnails for 435 file types Windows can't preview on its own: camera RAW,
+> Explorer thumbnails for 464 file types Windows can't preview on its own: camera RAW,
 > Photoshop PSD/PSB, HEIC/AVIF, video, ebooks, comics, 3D-print models and archives,
 > plus a right-click image toolkit, a spacebar Quick Look preview, and a
 > command-line / MCP tool for scripts and AI agents.
 
-Last updated: 2026-12-08. Current version: 5.7.0. Publisher: LunarWerx Studios.
+Last updated: 2026-12-15. Current version: 6.0.0. Publisher: LunarWerx Studios.
 Homepage: https://sagethumbs.lunarwerx.com/
 
 ## What it is
 
 SageThumbs 2K is a modern, clean-room rebuild of the classic SageThumbs by Nikolay
-Raspopov (GPL-2.0, discontinued since 2019). It runs inside explorer.exe but is
-sandboxed at every COM boundary with a panic guard on each call, so a malformed or
-hostile file cannot crash Explorer. Written in memory-safe Rust.
+Raspopov. The new implementation uses Rust and isolates thumbnail decoding from Explorer.
 
 ## Who it's for
 
@@ -25,7 +23,7 @@ or AI agents that need a CLI or MCP tool to view formats they otherwise can't op
 
 ## Key facts
 
-- 435 supported formats across 7 categories: Image (278), Document (59), Camera RAW
+- 464 supported formats across 7 categories: Image (293), Document (73), Camera RAW
   (34), Video (30), Audio (19), Ebook and comics (12), Archive (3).
 - Marquee formats: camera RAW (CR2, NEF, ARW, RAF and more), Photoshop PSD/PSB, HEIC,
   AVIF, JPEG XL, OpenEXR/HDR, DICOM, SVG, video frames (MP4, MKV, MOV, WebM), ebook and
@@ -73,7 +71,7 @@ or AI agents that need a CLI or MCP tool to view formats they otherwise can't op
   per monitor. Annotation editor included. Upload and copy a share link to a keyless
   host, no account.
 - `st2k` CLI: batch thumbnail/convert whole folders, OCR, PDF tools. Speaks MCP
-  (`st2k --mcp`), so an AI agent can view any of the 435 formats as a real image.
+  (`st2k --mcp`), so an AI agent can view any of the 464 formats as a real image.
 - Thumbnailing is read-only by default; the toolkit writes only when asked, creating
   new files rather than overwriting originals. Email attachments are listed only,
   never opened, extracted or written out. Files are processed locally; the optional
@@ -81,17 +79,23 @@ or AI agents that need a CLI or MCP tool to view formats they otherwise can't op
 
 ## How it compares
 
-- Classic SageThumbs (Raspopov, GPL-2.0): free, image-formats-only via the GFL
-  library, discontinued since 2019. SageThumbs 2K is its Rust-rewritten, actively
-  maintained successor with 435 formats plus the toolkit.
-- MysticThumbs: paid (14-day trial, then a license); covers RAW, PSD, HEIC/AVIF, audio
-  waveforms and ebook covers, but no video thumbnails. It has a Space-bar QuickView
-  that can convert files; it does not offer resize or OCR.
-- Microsoft PowerToys: free, open source, useful but separate utilities (Image
-  Resizer, Color Picker, Text Extractor, Peek preview). Its Explorer thumbnails cover
-  SVG, PDF, Markdown and code; RAW/PSD/HEIC are open feature requests, not built in.
-- QuickLook (QL-Win): free, open source (GPL-3.0) spacebar preview tool. Does not
-  generate Explorer thumbnails at all.
+Compare Explorer thumbnails, previews and file actions at https://sagethumbs.lunarwerx.com/#compare.
+Examples checked on 14 December 2026. Format counts differ by project.
+
+- SageThumbs 2K covers 464 formats in Explorer, including RAW, HEIC, video,
+  EPUB and CBZ. Home users get thumbnails and right-click conversion free.
+  After the trial, Quick preview, capture and OCR need Supporter or Business.
+  Paid work requires Business. See https://sagethumbs.lunarwerx.com/#pricing.
+- Icaros offers FFmpeg video thumbnails, cover art, media properties and cache
+  settings. https://github.com/Xanashi/Icaros
+- MysticThumbs offers per-image overrides, Space-bar QuickView for enabled
+  images and conversion. https://mysticcoder.net/MysticThumbsFeatures
+- Original SageThumbs uses GFL for images and offers right-click preview,
+  conversion, clipboard and wallpaper actions. https://sourceforge.net/projects/sagethumbs/
+- Microsoft PowerToys adds SVG and PDF thumbnails. Peek, Image Resizer and
+  Text Extractor are separate utilities. https://learn.microsoft.com/en-us/windows/powertoys/
+- QuickLook opens previews with Space and supports viewer plug-ins.
+  https://github.com/QL-Win/QuickLook
 
 ## Install
 
