@@ -956,6 +956,10 @@
     .replaces .swap{grid-template-columns:1fr;gap:13px;padding:15px 17px}
     .replaces .swap .new{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:13px}
   }
+  .byline{margin-top:12px;font-size:.86rem;color:var(--ink-3)}
+  .byline a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+  .founder-quote{margin:24px 0 0;padding:16px 20px;background:var(--elev-1);border-left:3px solid var(--accent-2);border-radius:12px;color:var(--ink-2);font-size:.96rem;line-height:1.55;max-width:72ch}
+  .founder-quote footer{margin-top:8px;padding:0;border:0;font-size:.84rem;color:var(--ink-3)}
 </style>
 <style>
 /* Back to the parent studio: a bare arrow at the top left of the page.
@@ -1131,6 +1135,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
           </a>
         </div>
         <p class="dl-platforms reveal"><span class="lead">Free thumbnails for personal use ·<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.07 10.34 4.06v7.18H3zM10.34 12.41v7.2L3 18.6v-6.19zM11.49 3.9 21 2.5v8.74h-9.51zM21 12.41v8.74l-9.51-1.36v-7.38z"/></svg>Windows 11 &amp; 10</span> <a data-tile="x64" data-dl="setup-x64" href="https://github.com/LunarWerxs/SageThumbs-2k/releases/download/v6.0.2/SageThumbs2K-Setup-6.0.2.exe" download>64-bit</a> <a data-tile="arm64" data-dl="setup-arm64" href="https://github.com/LunarWerxs/SageThumbs-2k/releases/download/v6.0.2/SageThumbs2K-Setup-6.0.2-arm64.exe" download>ARM64</a></p>
+        <div class="byline reveal">By Michael Griswold · <a href="https://lunarwerx.com/" target="_blank" rel="noopener">LunarWerx</a></div>
       </div>
 
       <div class="wall" aria-label="A wall of real thumbnails SageThumbs 2K rendered from formats Windows leaves blank">
@@ -1952,6 +1957,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
         <p>Free at home, paid at work (PolyForm Noncommercial).</p>
       </div>
     </div>
+    <blockquote class="founder-quote reveal">"We rebuilt SageThumbs in memory-safe Rust with crash-isolated decoding so a malformed RAW, PSD, or video file can never hang Windows File Explorer."<footer>- Michael Griswold, LunarWerx</footer></blockquote>
   </div>
 </section>
 
