@@ -25,6 +25,12 @@ or AI agents that need a CLI or MCP tool to view formats they otherwise can't op
 
 - 521 supported formats across 7 categories: Image (340), Document (77), Camera RAW
   (36), Video (32), Audio (21), Ebook and comics (12), Archive (3).
+- New in 7.0.0: pure-Rust Bink 1 (.bik) and Smacker (.smk) game video decoders plus 22
+  creative, game-dev and homebrew formats (.blp, .uasset, .sbsar, .vox, .sai2, .fig, .pur,
+  .pyxel, .abr, .studio3, .tx, .flc, .ies, .cube, .mscz, .mid/.midi, .wad, .nds, .nro,
+  .3dsx, .pbp), tabbed Convert and Resize Studio with presets and single-dimension/custom
+  resize, SFX and large RAR/7z Quick preview listings, full-resolution Clip Studio (.clip)
+  layer compositing, and tap-copy / hold-to-draw / auto-copy-after-strokes screenshot modes.
 - Marquee formats: camera RAW (CR2, NEF, ARW, RAF and more), Photoshop PSD/PSB, HEIC,
   AVIF, JPEG XL, OpenEXR/HDR, DICOM, SVG, video frames (MP4, MKV, MOV, WebM), ebook and
   comic covers (EPUB, MOBI, CBZ), 3D-print models (STL, OBJ, PLY), Android APKs, audio
@@ -56,9 +62,10 @@ or AI agents that need a CLI or MCP tool to view formats they otherwise can't op
   the attachment list; 3D models are rendered and shaded. Each window carries its own
   light/dark button, so a dark photo or a bright scan can be read against whichever
   background suits it without changing the app theme.
-- Right-click toolkit: Convert (~29 formats incl. AVIF, JPEG XL, PSD, DDS, EXR,
-  batched across every core), Resize (never upscales), lossless JPEG rotate/flip,
-  Combine to PDF or CBZ, EXIF/GPS/audio tags as sortable Explorer columns.
+- Right-click toolkit: tabbed Convert Studio and Resize Studio (~29 output formats incl. AVIF,
+  JPEG XL, PSD, DDS, EXR, batched across every core, with presets, single-dimension resize,
+  custom resize and keep-aspect toggle), lossless JPEG rotate/flip, Combine to PDF or CBZ,
+  EXIF/GPS/audio tags as sortable Explorer columns.
 - Screen OCR: drag a region, text lands on the clipboard, using Windows' own in-box
   recognizer, no bundled model, no network call. A table in the captured region is
   reconstructed as a table rather than flattened into one run-on line.

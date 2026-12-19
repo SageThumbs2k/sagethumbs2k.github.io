@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clip Studio Paint .clip thumbnails in Windows Explorer</title>
-<meta name="description" content="Show Clip Studio Paint .clip files as thumbnails in Windows File Explorer. SageThumbs 2K reads the preview from the file, even on huge canvases.">
+<meta name="description" content="Show Clip Studio Paint .clip files as thumbnails in Windows File Explorer. SageThumbs 2K reads the preview or composites full-resolution layers when needed.">
 <link rel="canonical" href="https://sagethumbs.lunarwerx.com/formats/clip/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="SageThumbs 2K">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Clip Studio Paint .clip thumbnails in Windows Explorer">
-<meta property="og:description" content="Show Clip Studio Paint .clip files as thumbnails in Windows File Explorer. SageThumbs 2K reads the preview from the file, even on huge canvases.">
+<meta property="og:description" content="Show Clip Studio Paint .clip files as thumbnails in Windows File Explorer. SageThumbs 2K reads the preview or composites full-resolution layers when needed.">
 <meta property="og:url" content="https://sagethumbs.lunarwerx.com/formats/clip/">
 <meta property="og:image" content="https://sagethumbs.lunarwerx.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -86,6 +86,7 @@
     <h2>What you see</h2>
     <ul>
       <li>The preview is read straight out of the small database inside the .clip file, with no extra library.</li>
+      <li>Since 7.0.0, when a file's embedded <code>CanvasPreview</code> is smaller than its canvas dimensions, SageThumbs 2K composites the full-resolution layer tree directly so converted images and large previews stay sharp.</li>
       <li>Even canvases past the size limit get a thumbnail: only that small database at the end of the file is read, never hundreds of megabytes of layer data.</li>
     </ul>
   </section>
