@@ -36,8 +36,7 @@ or AI agents that need a CLI or MCP tool to view formats they otherwise can't op
   one (since 3.4.0).
 - Windows 11 and Windows 10, 64-bit only. Single-file installer. Both the modern and
   classic Explorer right-click menus are supported.
-- Free at home (non-commercial), source-available under the PolyForm Noncommercial 1.0.0
-  license: thumbnails for every format, Explorer's preview pane, the right-click menu except
+- Free at home (personal and non-commercial use, proprietary license): thumbnails for every format, Explorer's preview pane, the right-click menu except
   its OCR items, the command line and every update, with no account. Supporter (home use) is
   US$2 a month or US$20 a year and adds Quick preview, the screenshot tool, OCR, settings sync
   across PCs and the MCP server; each is free for 14 days once you start its trial. Business (any PC used
@@ -101,11 +100,10 @@ Examples checked on 14 December 2026. Format counts differ by project.
 
 the approved ImageMagick runtime. Since 3.0 the installer and every program in it are
 code-signed by LUNARWERX LLC (Azure Artifact Signing). SmartScreen may still show its
-new-publisher warning while that reputation builds: click "More info" then "Run anyway",
-or build from source.
+new-publisher warning while that reputation builds: click "More info" then "Run anyway".
 
 - Download: https://github.com/LunarWerxs/SageThumbs-2k/releases/latest
-- Source: https://github.com/LunarWerxs/SageThumbs-2k
+- Releases and issues: https://github.com/LunarWerxs/SageThumbs-2k
 
 ## Pricing
 
@@ -139,7 +137,7 @@ See /pricing.md for the machine-readable version.
 ## FAQ
 
 Full Q&A is on the homepage (#faq) and mirrored in its FAQPage schema. Short version:
-free thumbnails at home, Supporter for five home extras (US$2 a month or US$20 a year), work use a Business subscription per PC (US$5 a month or US$50 a year, licensed while paid, 7-day trial by choosing Business in the installer or under Settings > Licence), PolyForm Noncommercial 1.0.0 for home use; safe to run
+free thumbnails at home, Supporter for five home extras (US$2 a month or US$20 a year), work use a Business subscription per PC (US$5 a month or US$50 a year, licensed while paid, 7-day trial by choosing Business in the installer or under Settings > Licence), free for personal and non-commercial use under the SageThumbs 2K License; safe to run
 (memory-safe Rust, crash-isolated, bomb guards); doesn't slow Explorer (on-demand,
 cached, out-of-process decodes); works fully offline; SmartScreen warns only because
 SmartScreen may still warn while the signed publisher's reputation builds; needs Windows 11 or 10, 64-bit;
@@ -161,7 +159,7 @@ per installation from LunarWerx (see Pricing above).
 ## Links
 
 - Home: https://sagethumbs.lunarwerx.com/
-- Source: https://github.com/LunarWerxs/SageThumbs-2k
+- Releases and issues: https://github.com/LunarWerxs/SageThumbs-2k
 - Download: https://github.com/LunarWerxs/SageThumbs-2k/releases/latest
 - License (home use): https://github.com/LunarWerxs/SageThumbs-2k/blob/main/.github/LICENSE.md
 - Terms of Service (work use): https://terms.connections.icu/public/terms/sagethumbs-2k

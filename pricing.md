@@ -6,8 +6,8 @@ tools. Human-readable page: https://sagethumbs.lunarwerx.com/
 ## Personal / non-commercial
 
 - Price: $0. No account required.
-- License: [PolyForm Noncommercial 1.0.0](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/.github/LICENSE.md) for home use. Work use needs a paid Business subscription under the [Terms of Service](https://terms.connections.icu/public/terms/sagethumbs-2k).
-- Source: source-available on GitHub, https://github.com/LunarWerxs/SageThumbs-2k
+- License: [SageThumbs 2K License](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/.github/LICENSE.md) (free for personal use, charities, schools and non-profit research). Commercial, business and government use needs a paid Business subscription under the [Terms of Service](https://terms.connections.icu/public/terms/sagethumbs-2k).
+- Releases and issues: https://github.com/LunarWerxs/SageThumbs-2k
 - Thumbnails: All 466 supported formats.
 - Also free: Explorer's preview pane, the right-click menu (convert, resize and the rest)
   except its OCR items, the command line, and every update.
@@ -84,8 +84,8 @@ price_commercial_monthly: 5 USD per installation per month (subscription)
 buy_url_commercial_yearly: https://go.lunarwerx.com/sagethumbs/buy
 buy_url_commercial_monthly: https://go.lunarwerx.com/sagethumbs/buy/monthly
 cancel_url_commercial: https://go.lunarwerx.com/sagethumbs/manage
-billing_model: business subscription (yearly or monthly) includes every feature; home use free with an optional Supporter subscription; source-available
-license: PolyForm-Noncommercial-1.0.0 (home use)
+billing_model: business subscription (yearly or monthly) includes every feature; home use free with an optional Supporter subscription; proprietary
+license: Proprietary (free for personal and non-commercial use)
 terms_of_service: https://terms.connections.icu/public/terms/sagethumbs-2k
 trial_required: false (home use is free; a business PC gets 7 days, then asks for a key for 3 more days, then thumbnails and previews stop until a key is entered)
 business_evaluation: 7 days with every feature, started by choosing Business in the installer or, on a copy installed for home use, by Settings > Licence > Start 7-day business trial; no key, account or card
