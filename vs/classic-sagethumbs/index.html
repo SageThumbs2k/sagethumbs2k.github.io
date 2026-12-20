@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SageThumbs 2K vs Original SageThumbs (2026)</title>
+<meta name="description" content="Why SageThumbs 2K replaces the legacy C++ SageThumbs 2.0: 521 formats, memory-safe Rust crash isolation, Windows 11 menus, ARM64, and active updates.">
+<link rel="canonical" href="https://sagethumbs.lunarwerx.com/vs/classic-sagethumbs/">
+<link rel="alternate" type="text/markdown" href="https://sagethumbs.lunarwerx.com/vs/classic-sagethumbs/index.md">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SageThumbs 2K">
+<meta property="og:title" content="SageThumbs 2K vs Original SageThumbs (2026)">
+<meta property="og:description" content="Why SageThumbs 2K replaces the legacy C++ SageThumbs 2.0: 521 formats, memory-safe Rust crash isolation, Windows 11 menus, ARM64, and active updates.">
+<meta property="og:url" content="https://sagethumbs.lunarwerx.com/vs/classic-sagethumbs/">
+<meta property="og:image" content="https://sagethumbs.lunarwerx.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SageThumbs 2K vs Original SageThumbs (2026)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SageThumbs 2K vs Original SageThumbs (2026)">
+<meta name="twitter:description" content="Why SageThumbs 2K replaces the legacy C++ SageThumbs 2.0: 521 formats, memory-safe Rust crash isolation, Windows 11 menus, ARM64, and active updates.">
+<meta name="twitter:image" content="https://sagethumbs.lunarwerx.com/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SageThumbs 2K vs Original SageThumbs (2026)", "description": "Why SageThumbs 2K replaces the legacy C++ SageThumbs 2.0: 521 formats, memory-safe Rust crash isolation, Windows 11 menus, ARM64, and active updates.", "image": "https://sagethumbs.lunarwerx.com/og.png", "mainEntityOfPage": "https://sagethumbs.lunarwerx.com/vs/classic-sagethumbs/", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "LunarWerx", "url": "https://lunarwerx.com/"}, "publisher": {"@type": "Organization", "name": "LunarWerx", "url": "https://lunarwerx.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SageThumbs 2K", "item": "https://sagethumbs.lunarwerx.com/"}, {"@type": "ListItem", "position": 2, "name": "Comparisons", "item": "https://sagethumbs.lunarwerx.com/vs/"}, {"@type": "ListItem", "position": 3, "name": "SageThumbs 2K vs Original SageThumbs 2.0", "item": "https://sagethumbs.lunarwerx.com/vs/classic-sagethumbs/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why did original SageThumbs crash File Explorer?", "acceptedAnswer": {"@type": "Answer", "text": "Classic SageThumbs decoded files inside Explorer's own process using unmaintained C++/GFL code. SageThumbs 2K runs every decoder out-of-process in memory-safe Rust with panic guards."}}, {"@type": "Question", "name": "Will SageThumbs 2K work with OneDrive online-only files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It adds thumbnails for local files in OneDrive, Synology Drive, and other synced folders without downloading online-only files."}}, {"@type": "Question", "name": "Can I upgrade from SageThumbs 2.0 on Windows 11?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Uninstall legacy SageThumbs first to avoid competing shell handlers, then install SageThumbs 2K."}}]}</script>
+<style>:root{--bg:#0b0e13;--surface:#131820;--surface-2:#1a212c;--border:#253040;--text:#f1f5f9;--muted:#9aa6b8;--accent:#3b82f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Segoe UI",-apple-system,sans-serif}
+main,header,footer{max-width:960px;margin:0 auto;padding:24px}header{border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header a,footer a,a{color:#60a5fa;text-decoration:none}h1{font-size:clamp(28px,4vw,40px);margin:12px 0 8px}h2{margin:32px 0 10px;font-size:22px}
+p,li{color:var(--muted)}strong{color:var(--text)}.lead{font-size:17px;color:#d6dde8}.crumbs{font-size:13px;color:var(--muted);margin-bottom:8px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 14px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}thead th{background:var(--surface-2);color:var(--text)}.hl{background:rgba(59,130,246,0.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px}
+.cta{border:1px solid var(--accent);background:rgba(59,130,246,0.1);border-radius:12px;padding:18px;margin:28px 0;text-align:center}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 20px;border-radius:8px;font-weight:600;margin-top:8px}
+footer{border-top:1px solid var(--border);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}</style>
+</head>
+<body>
+<header><a href="/"><strong>SageThumbs 2K</strong></a><nav style="display:flex;gap:16px;font-size:14px"><a href="/">Home</a><a href="/formats/">Formats</a><a href="/vs/">Comparisons</a><a href="/pricing.md">Pricing</a><a href="/contact.html">Contact</a></nav></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/vs/">Comparisons</a> &rsaquo; SageThumbs 2K vs Original SageThumbs 2.0</nav>
+<h1>SageThumbs 2K vs Original SageThumbs 2.0</h1>
+<p class="lead">The original SageThumbs 2.0 relied on legacy C++ and GFL libraries and has gone nearly a decade without updates, leading to Explorer crashes on modern Windows 11 files. SageThumbs 2K is a ground-up Rust rebuild with crash isolation, 521 formats, Windows 11 modern context menus, and active releases.</p>
+<p style="font-size:13px">By <a href="/">LunarWerx</a> &middot; Updated <time datetime="2026-12-20">2026-12-20</time> &middot; SageThumbs 2K v7.0.0 (521 formats). <em>Disclosure: sagethumbs.lunarwerx.com is published by the makers of SageThumbs 2K.</em></p>
+<h2>Side-by-side comparison</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Feature</th><th class="hl">SageThumbs 2K</th><th>Original SageThumbs 2.0</th></tr></thead><tbody><tr><td>Language &amp; safety</td><td class="hl"><strong>Memory-safe Rust, out-of-process crash isolation</strong></td><td>Legacy C++ / GFL (in-process crashes)</td></tr><tr><td>Supported formats</td><td class="hl"><strong>521 file types (HEIC, AVIF, JXL, .clip, .bik, 3D, CAD)</strong></td><td>Older image formats (~160 via GFL)</td></tr><tr><td>Windows 11 modern context menu</td><td class="hl"><strong>Yes (installer)</strong></td><td>Classic menu only</td></tr><tr><td>Windows on Arm (ARM64)</td><td class="hl"><strong>Yes (native ARM64 build)</strong></td><td>No</td></tr><tr><td>Cloud folders (OneDrive / Synology)</td><td class="hl"><strong>Yes (never downloads online-only files)</strong></td><td>Legacy shell behavior</td></tr><tr><td>Code signing</td><td class="hl"><strong>Signed by LUNARWERX LLC</strong></td><td>Unsigned legacy binaries</td></tr><tr><td>Details pane EXIF / tags</td><td class="hl"><strong>Yes (IPropertyStore)</strong></td><td>Basic tooltip only</td></tr><tr><td>CLI &amp; MCP server</td><td class="hl"><strong>Yes (st2k CLI + st2k --mcp)</strong></td><td>No</td></tr><tr><td>Personal use price</td><td class="hl"><strong>Free</strong></td><td>Free</td></tr></tbody></table></div>
+<h2>How to choose honestly</h2>
+<div class="grid">
+  <div class="card"><h3>Choose Original SageThumbs 2.0 if&hellip;</h3><ul><li>Open-source legacy codebase if you specifically need to run on older 32-bit Windows systems.</li></ul></div>
+  <div class="card"><h3>Choose SageThumbs 2K if&hellip;</h3><ul><li>A corrupt or malformed file cannot crash Windows File Explorer because decoding runs out-of-process in sandboxed Rust.</li><li>Modern format support: HEIC, AVIF, JPEG XL, full-res Clip Studio .clip, Bink/Smacker video, Unreal .uasset, Blender, STL/GLB, EPUB/CBZ.</li><li>Actively maintained (v7.0.0) with code-signed x64 &amp; ARM64 installers, portable zip, Convert/Resize Studio, and MCP server.</li></ul></div>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="grid"><div class="card"><h3>Why did original SageThumbs crash File Explorer?</h3><p>Classic SageThumbs decoded files inside Explorer&#x27;s own process using unmaintained C++/GFL code. SageThumbs 2K runs every decoder out-of-process in memory-safe Rust with panic guards.</p></div><div class="card"><h3>Will SageThumbs 2K work with OneDrive online-only files?</h3><p>Yes. It adds thumbnails for local files in OneDrive, Synology Drive, and other synced folders without downloading online-only files.</p></div><div class="card"><h3>Can I upgrade from SageThumbs 2.0 on Windows 11?</h3><p>Yes. Uninstall legacy SageThumbs first to avoid competing shell handlers, then install SageThumbs 2K.</p></div></div>
+<div class="cta"><p>Free thumbnails at home &middot; 521 formats &middot; Crash-isolated Rust &middot; Work subscription US$5/mo or US$50/yr per PC</p><a class="btn" href="https://github.com/LunarWerxs/SageThumbs-2k/releases/latest">Download SageThumbs 2K v7.0.0</a></div>
+<h2>Other comparisons</h2>
+<ul><li><a href="/vs/icaros/">SageThumbs 2K vs Icaros</a></li><li><a href="/vs/mysticthumbs/">SageThumbs 2K vs MysticThumbs</a></li><li><a href="/vs/quicklook-powertoys/">SageThumbs 2K vs QuickLook &amp; PowerToys Peek</a></li></ul>
+</main>
+<footer><span>&copy; 2026 LunarWerx LLC &middot; Updated <time datetime="2026-12-20">2026-12-20</time></span><div style="display:flex;gap:14px"><a href="/">Home</a><a href="/formats/">Formats</a><a href="/vs/">Comparisons</a><a href="/pricing.md">Pricing</a><a href="/contact.html">Contact</a><a href="/llms.txt">llms.txt</a></div></footer>
+</body>
+</html>

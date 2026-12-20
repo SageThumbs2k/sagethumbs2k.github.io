@@ -175,3 +175,173 @@ per installation from LunarWerx (see Pricing above).
 - Business subscription, monthly: https://go.lunarwerx.com/sagethumbs/buy/monthly
 - Short brief: https://sagethumbs.lunarwerx.com/llms.txt
 - Publisher: https://lunarwerx.com/
+
+---
+
+# SageThumbs 2K vs Icaros
+
+Icaros is a free, well-known Windows shell extension focused primarily on video thumbnails and cover art. SageThumbs 2K adds crash-isolated Rust thumbnails for 521 file types (RAW, PSD, Clip Studio, CAD, 3D, ebooks, comics, Bink/Smacker game video), plus a right-click Convert/Resize Studio, Space QuickLook, OCR, CLI, and MCP server.
+
+Updated: 2026-12-20. Canonical: https://sagethumbs.lunarwerx.com/vs/icaros/. Disclosure: published by LunarWerx, makers of SageThumbs 2K.
+
+| Feature | SageThumbs 2K | Icaros |
+|---|---|---|
+| Supported formats | 521 file types (image, RAW, PSD, CAD, 3D, video, comics, game-dev) | Video & select cover-art formats |
+| Architecture & crash isolation | Crash-isolated, memory-safe Rust | Native C# / FFmpeg-based shell extension |
+| Photoshop PSD / Clip Studio .clip | Yes (full-resolution .clip compositing) | No |
+| Camera RAW (CR2, NEF, ARW, DNG) | Yes (36 extensions) | No |
+| Ebooks & comics (EPUB, CBZ, CBR) | Yes | CBZ/CBR basic cover |
+| Right-click Convert / Resize Studio | Yes (free at home) | No |
+| Space QuickLook / OCR / Screenshot | Optional Supporter ($2/mo or $20/yr; 14-day trial) | No |
+| CLI & MCP server | Yes (st2k CLI + st2k --mcp) | No |
+| Personal use price | Free | Free |
+| Commercial / work use | $5/mo or $50/yr per PC (subscription) | Free |
+
+## Choose Icaros if...
+- Completely free for commercial/office PCs if you only need standard video thumbnails (MKV, WebM, FLV) and nothing else.
+- Decades of community familiarity among pure video-collection organizers.
+
+## Choose SageThumbs 2K if...
+- Covers 521 formats including camera RAW, PSD/PSB, Clip Studio, HEIC/AVIF/JXL, 3D models, CAD, comics, ebooks, and Bink/Smacker video.
+- Out-of-process crash-isolated Rust decoding so malformed files never hang File Explorer.
+- Includes right-click Convert/Resize Studio, metadata/C2PA stripping, Details pane metadata, CLI, and MCP server.
+
+## Frequently asked questions
+
+### Can I run SageThumbs 2K instead of Icaros?
+
+Yes. SageThumbs 2K handles video thumbnails (MP4, MKV, MOV, WebM, FLV, Bink, Smacker) plus over 500 image, design, document, 3D, and archive formats in a single crash-isolated extension.
+
+### Is SageThumbs 2K free for personal use like Icaros?
+
+Yes. At home (non-commercial use), all 521 thumbnail formats, Explorer's preview pane, the right-click toolkit (except OCR), the CLI, and updates are free with no account.
+
+### How is commercial use licensed on SageThumbs 2K?
+
+Commercial use requires a per-PC Business subscription: US$5/month or US$50/year (includes every feature and a 7-day evaluation). It is a recurring subscription with no perpetual license.
+
+---
+
+# SageThumbs 2K vs MysticThumbs
+
+MysticThumbs is a commercial Windows/macOS thumbnail generator targeting design studios. SageThumbs 2K is free for personal use on Windows 11/10, covers 521 file types in crash-isolated Rust, and includes a Convert/Resize Studio, Details pane metadata, QuickLook, OCR, CLI, and MCP server.
+
+Updated: 2026-12-20. Canonical: https://sagethumbs.lunarwerx.com/vs/mysticthumbs/. Disclosure: published by LunarWerx, makers of SageThumbs 2K.
+
+| Feature | SageThumbs 2K | MysticThumbs |
+|---|---|---|
+| Supported formats | 521 file types across 7 categories | Broad image/design formats |
+| Personal / home price | Free ($0, no account) | Paid after trial |
+| Commercial pricing | $5/mo or $50/yr per PC (subscription) | Commercial license per seat |
+| Operating systems | Windows 11 & 10 (64-bit x64 & ARM64) | Windows & macOS |
+| Crash isolation | Out-of-process, memory-safe Rust | Native shell extension |
+| Clip Studio / Bink / Unreal / 3D | Yes (.clip, .bik, .smk, .uasset, .vox, STL, GLB) | Check current format matrix |
+| Right-click Convert / Resize Studio | Built-in (free at home) | Basic conversion options |
+| CLI & MCP server | Yes (st2k CLI + st2k --mcp) | No MCP server |
+
+## Choose MysticThumbs if...
+- Offers macOS support alongside Windows if your studio needs one vendor across both OSes.
+- Long-established commercial studio vendor history.
+
+## Choose SageThumbs 2K if...
+- Free for personal/home use across all 521 formats with zero account or watermark.
+- Crash-isolated, memory-safe Rust architecture signed by LUNARWERX LLC.
+- Includes tabbed Convert/Resize Studio, C2PA metadata stripping, Details pane EXIF/tags, CLI, and MCP server.
+
+## Frequently asked questions
+
+### Is SageThumbs 2K free at home unlike MysticThumbs?
+
+Yes. Personal and non-commercial use of all 521 thumbnail formats, preview pane, right-click conversion/resizing, and CLI is free with no account.
+
+### What does a business PC cost for SageThumbs 2K?
+
+A Business subscription is US$5 per PC per month or US$50 per PC per year, including all features and a 7-day evaluation with no card required.
+
+### Does SageThumbs 2K work on Windows on Arm?
+
+Yes. Both x64 and ARM64 64-bit installers and portable zips are provided for Windows 11 and 10.
+
+---
+
+# SageThumbs 2K vs Original SageThumbs 2.0
+
+The original SageThumbs 2.0 relied on legacy C++ and GFL libraries and has gone nearly a decade without updates, leading to Explorer crashes on modern Windows 11 files. SageThumbs 2K is a ground-up Rust rebuild with crash isolation, 521 formats, Windows 11 modern context menus, and active releases.
+
+Updated: 2026-12-20. Canonical: https://sagethumbs.lunarwerx.com/vs/classic-sagethumbs/. Disclosure: published by LunarWerx, makers of SageThumbs 2K.
+
+| Feature | SageThumbs 2K | Original SageThumbs 2.0 |
+|---|---|---|
+| Language & safety | Memory-safe Rust, out-of-process crash isolation | Legacy C++ / GFL (in-process crashes) |
+| Supported formats | 521 file types (HEIC, AVIF, JXL, .clip, .bik, 3D, CAD) | Older image formats (~160 via GFL) |
+| Windows 11 modern context menu | Yes (installer) | Classic menu only |
+| Windows on Arm (ARM64) | Yes (native ARM64 build) | No |
+| Cloud folders (OneDrive / Synology) | Yes (never downloads online-only files) | Legacy shell behavior |
+| Code signing | Signed by LUNARWERX LLC | Unsigned legacy binaries |
+| Details pane EXIF / tags | Yes (IPropertyStore) | Basic tooltip only |
+| CLI & MCP server | Yes (st2k CLI + st2k --mcp) | No |
+| Personal use price | Free | Free |
+
+## Choose Original SageThumbs 2.0 if...
+- Open-source legacy codebase if you specifically need to run on older 32-bit Windows systems.
+
+## Choose SageThumbs 2K if...
+- A corrupt or malformed file cannot crash Windows File Explorer because decoding runs out-of-process in sandboxed Rust.
+- Modern format support: HEIC, AVIF, JPEG XL, full-res Clip Studio .clip, Bink/Smacker video, Unreal .uasset, Blender, STL/GLB, EPUB/CBZ.
+- Actively maintained (v7.0.0) with code-signed x64 & ARM64 installers, portable zip, Convert/Resize Studio, and MCP server.
+
+## Frequently asked questions
+
+### Why did original SageThumbs crash File Explorer?
+
+Classic SageThumbs decoded files inside Explorer's own process using unmaintained C++/GFL code. SageThumbs 2K runs every decoder out-of-process in memory-safe Rust with panic guards.
+
+### Will SageThumbs 2K work with OneDrive online-only files?
+
+Yes. It adds thumbnails for local files in OneDrive, Synology Drive, and other synced folders without downloading online-only files.
+
+### Can I upgrade from SageThumbs 2.0 on Windows 11?
+
+Yes. Uninstall legacy SageThumbs first to avoid competing shell handlers, then install SageThumbs 2K.
+
+---
+
+# SageThumbs 2K vs QuickLook & PowerToys Peek
+
+QuickLook and PowerToys Peek only show a file after you select it and press Space. SageThumbs 2K renders real thumbnails for 521 formats directly inside File Explorer grids before you click anything, and also includes Space QuickLook, Convert/Resize Studio, OCR, CLI, and MCP.
+
+Updated: 2026-12-20. Canonical: https://sagethumbs.lunarwerx.com/vs/quicklook-powertoys/. Disclosure: published by LunarWerx, makers of SageThumbs 2K.
+
+| Feature | SageThumbs 2K | QuickLook and PowerToys Peek |
+|---|---|---|
+| Always-on File Explorer thumbnails | Yes (521 formats) | No (preview on Space only) |
+| Explorer Details pane EXIF/tags | Yes (IPropertyStore) | No |
+| Space-bar QuickLook preview | Optional Supporter ($2/mo or $20/yr; 14-day trial) | Yes (free) |
+| SFX & large RAR/7z archive preview | Yes (seekable header reads) | Plugin / limited |
+| Right-click Convert / Resize Studio | Yes (free at home) | No |
+| C2PA metadata stripping | Yes (free at home) | No |
+| Local OCR & HDR screenshot capture | Optional Supporter (14-day trial) | PowerToys add-on |
+| CLI & MCP server | Yes (st2k CLI + st2k --mcp) | No |
+
+## Choose QuickLook and PowerToys Peek if...
+- QuickLook is completely free and open-source if you only ever want a Space-bar popup without Explorer grid thumbnails.
+- PowerToys Peek comes pre-bundled if you already use PowerToys for FancyZones or Keyboard Manager.
+
+## Choose SageThumbs 2K if...
+- Adds real grid thumbnails for 521 formats inside File Explorer, Open/Save dialogs, and Everything search results.
+- Combines thumbnails, Details pane metadata, Convert/Resize Studio, lossless rotate, and C2PA stripping in one free-at-home install.
+- Photo-review workflow in QuickLook (pick/reject/compare) plus CLI and MCP server for automation.
+
+## Frequently asked questions
+
+### Does SageThumbs 2K conflict with QuickLook?
+
+No. SageThumbs 2K only turns on its own Space-bar previewer if another Space-bar previewer is not already installed, so you can use Explorer thumbnails from SageThumbs 2K alongside QuickLook.
+
+### Is Explorer thumbnailing free even without Supporter?
+
+Yes. All 521 Explorer thumbnail formats, the Explorer preview pane, the right-click Convert/Resize Studio (except OCR), and the CLI are free for personal use.
+
+### Can QuickLook or PowerToys Peek replace SageThumbs 2K?
+
+No. Neither adds thumbnail handlers to File Explorer's icon grid, so RAW, PSD, HEIC, 3D, and comic folders remain blank icons.
