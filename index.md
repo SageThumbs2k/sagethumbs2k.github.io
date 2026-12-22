@@ -44,7 +44,7 @@ SageThumbs 2K is a clean-room rebuild of Nikolay Raspopov's classic SageThumbs, 
 
 ## Pricing and licensing
 
-- **Personal / non-commercial use:** Free (no account). Includes Explorer thumbnails for all 521 formats, Explorer preview pane, right-click menu (except OCR items), `st2k` CLI, and all updates.
+- **Personal / non-commercial use:** Free (no account). Includes Explorer thumbnails for all 521 formats, Explorer preview pane, right-click menu (except OCR items), and `st2k` CLI.
 - **Supporter (optional, home use):** US$2/month or US$20/year. Unlocks Quick preview, screenshot tool, OCR, settings sync across PCs, and the MCP server. Each has a 14-day free trial with no card or sign-up.
 - **Business (paid work, per Windows PC):** Subscription of US$5/month or US$50/year per PC, licensed only while paid. Includes every feature plus priority support. 7-day trial available with no key, account, or card.
 - Terms: https://terms.connections.icu/public/terms/sagethumbs-2k

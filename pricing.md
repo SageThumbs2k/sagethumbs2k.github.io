@@ -10,7 +10,7 @@ tools. Human-readable page: https://sagethumbs.lunarwerx.com/
 - Releases and issues: https://github.com/LunarWerxs/SageThumbs-2k
 - Thumbnails: All 521 supported formats.
 - Also free: Explorer's preview pane, the right-click menu (convert, resize and the rest)
-  except its OCR items, the command line, and every update.
+  except its OCR items, and the command line.
 - Platform: Windows 11 or Windows 10, 64-bit only.
 
 ### Supporter (home use)
@@ -45,8 +45,7 @@ Either way, the installation is licensed only for the period paid. Tax is added 
 - Cancellation: any time, self-serve, at https://go.lunarwerx.com/sagethumbs/manage - sign in
   with the email used to pay. The licence runs to the end of the period already paid for
   and then stops entitling the machine; nothing is pro-rated.
-- What it gives: commercial (work) use, priority support, every Supporter feature and every paid feature added later.
-- Free home use keeps updating as before.
+- What it gives: commercial (work) use, priority support and every Supporter feature.
 
 ### Volume
 

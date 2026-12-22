@@ -42,8 +42,8 @@ or AI agents that need a CLI or MCP tool to view formats they otherwise can't op
   one (since 3.4.0).
 - Windows 11 and Windows 10, 64-bit only. Single-file installer. Both the modern and
   classic Explorer right-click menus are supported.
-- Free at home (personal and non-commercial use, proprietary license): thumbnails for every format, Explorer's preview pane, the right-click menu except
-  its OCR items, the command line and every update, with no account. Supporter (home use) is
+- Free at home (personal and non-commercial use, proprietary license): thumbnails for every format, Explorer's preview pane, the right-click menu (except
+  its OCR items) and the command line, with no account. Supporter (home use) is
   US$2 a month or US$20 a year and adds Quick preview, the screenshot tool, OCR, settings sync
   across PCs and the MCP server; each is free for 14 days once you start its trial. Business (any PC used
   for paid work) is a subscription per Windows installation, US$5 a month or US$50 a year,
@@ -115,7 +115,7 @@ new-publisher warning while that reputation builds: click "More info" then "Run 
 ## Pricing
 
 Free at home (non-commercial): thumbnails for every format, Explorer's preview pane, the right-click
-menu except its OCR items, the command line and every update. No account needed.
+menu except its OCR items, and the command line. No account needed.
 
 Supporter (home use): US$2 a month or US$20 a year. Buy yearly at https://go.lunarwerx.com/sagethumbs/support or monthly at https://go.lunarwerx.com/sagethumbs/support/monthly
 It covers five features: Quick preview (the Space-bar viewer), the screenshot tool, text recognition
@@ -129,8 +129,7 @@ every feature, Supporter's five included.
 Yearly: US$50 per installation per year (two months free). Buy at https://go.lunarwerx.com/sagethumbs/buy
 Monthly: US$5 per installation per month. Buy at https://go.lunarwerx.com/sagethumbs/buy/monthly
 Manage or cancel at https://go.lunarwerx.com/sagethumbs/manage (sign in with the email you paid with).
-The subscription gives commercial (work) use, priority support, every Supporter feature and every paid feature added later.
-Free home use keeps updating as before.
+The subscription gives commercial (work) use, priority support, and every Supporter feature.
 A subscription licenses the installation for as long as it is paid; it is not a one-time purchase.
 To evaluate before buying, choose Business in the installer (a copy already installed for home use: Settings > Licence >
 Start 7-day business trial, no reinstall): every feature works for 7 days with no key,
