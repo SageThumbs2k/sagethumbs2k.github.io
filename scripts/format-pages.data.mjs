@@ -495,12 +495,13 @@ export const PAGES = [
     name: 'Clip Studio .clip',
     exts: ['clip'],
     h1: 'Clip Studio Paint .clip thumbnails in Windows Explorer',
-    description: 'Show Clip Studio Paint .clip files as thumbnails in Windows File Explorer. SageThumbs 2K reads the preview from the file, even on huge canvases.',
+    description: 'Show Clip Studio Paint .clip files as thumbnails in Windows File Explorer. SageThumbs 2K reads the preview or composites full-resolution layers when needed.',
     blurb: 'Clip Studio Paint documents, even huge canvases.',
     lead: 'SageThumbs 2K shows Clip Studio Paint documents (.clip) in File Explorer using the preview image stored inside each file, so you can find a page or illustration without opening Clip Studio.',
     shows: [
       'The preview is read straight out of the small database inside the .clip file, with no extra library.',
       'Even canvases past the size limit get a thumbnail: only that small database at the end of the file is read, never hundreds of megabytes of layer data.',
+      'Since 7.0.0, when a file\'s embedded `CanvasPreview` is smaller than its canvas dimensions, SageThumbs 2K composites the full-resolution layer tree directly so converted images and large previews stay sharp.',
     ],
     more: [
       'Press Space for a larger Quick preview, or use the Explorer preview pane.',

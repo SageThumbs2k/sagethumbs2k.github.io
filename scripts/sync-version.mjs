@@ -160,27 +160,17 @@ function wrapLine(line, width, eol) {
  * in prose and every number in it comes from the same place.
  */
 const between = (re) => ({ re, render: (wall, _eol, _m, a, b) => `${a}${wall.total}${b}` });
-// The two score rows use the same counts as the format wall. Rank only
-// numeric cells. An unreported count is unknown, never zero.
-const comparisonRow = (key) => ({
-  re: new RegExp('<tr data-stat="' + key + '">[^\\r\\n]*?</tr>'),
-  render: (wall, _eol, row) => {
-    const value = key === 'total' ? wall.total : wall.groups.find(g => g.cat === key)?.count;
-    if (!Number.isInteger(value)) throw new Error('Missing format group ' + key);
-    const cell = /<td data-tool="([a-z])">(?:<b>)?(\d+)(?:<\/b><span class="cmp-star"[^>]*>★<\/span>)?<\/td>/g;
-    const numbers = [...row.matchAll(cell)];
-    if (!numbers.some(m => m[1] === 's') || numbers.length < 2) {
-      throw new Error('Missing comparison counts for ' + key);
-    }
-    const count = (tool, digits) => tool === 's' ? value : Number(digits);
-    const top = Math.max(...numbers.map(m => count(m[1], m[2])));
-    return row.replace(cell, (_match, tool, digits) => {
-      const n = count(tool, digits);
-      const star = '<span class="cmp-star" role="img" aria-label="Highest listed count">★</span>';
-      return '<td data-tool="' + tool + '">' + (n === top ? '<b>' + n + '</b>' + star : n) + '</td>';
-    });
-  },
+// The page says the count in running text ("521 file types"), in marked spots
+// (class="js-count", class="js-raw") and as the length of its own bar (--us).
+const marked = (cls, pick) => ({
+  re: new RegExp('(class="' + cls + '">)\\d+(<)'),
+  render: (wall, _eol, _m, a, b) => `${a}${pick(wall)}${b}`,
 });
+const groupCount = (cat) => (wall) => {
+  const group = wall.groups.find((g) => g.cat === cat);
+  if (!group) throw new Error('Missing format group ' + cat);
+  return group.count;
+};
 
 const keyFacts = (wrap) => ({
   re: /- \d+ supported formats across \d+ categories:[\s\S]*?\.(?=\r?\n)/,
@@ -197,9 +187,10 @@ const keyFacts = (wrap) => ({
  *  by rewriteCounts. Between them, a count can be neither hand-typed nor silently orphaned. */
 const COUNT_RULES = {
   'index.html': [
-    between(/(<meta name="description" content="Explorer thumbnails for )\d+( file types)/),
-    comparisonRow('total'),
-    comparisonRow('raw'),
+    between(/(\b)\d{3}( (?:file types|file formats|formats|types)\b)/),
+    marked('js-count', (wall) => wall.total),
+    marked('js-raw', groupCount('raw')),
+    between(/(--us:)\d+(")/),
   ],
   'llms.txt': [
     between(/(thumbnails for )\d+( file types Windows can't preview)/),

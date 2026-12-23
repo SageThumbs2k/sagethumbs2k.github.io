@@ -1,16 +1,16 @@
 # SageThumbs 2K vs Icaros
 
-Icaros is a free, well-known Windows shell extension focused primarily on video thumbnails and cover art. SageThumbs 2K adds crash-isolated Rust thumbnails for 521 file types (RAW, PSD, Clip Studio, CAD, 3D, ebooks, comics, Bink/Smacker game video), plus a right-click Convert/Resize Studio, Space QuickLook, OCR, CLI, and MCP server.
+Icaros is a free, well-known Windows shell extension. It began with video thumbnails and cover art, and since 4.0 it also covers photos, camera RAW, ebooks and comics. SageThumbs 2K adds crash-isolated Rust thumbnails for 521 file types (RAW, PSD, Clip Studio, CAD, 3D, ebooks, comics, Bink/Smacker game video), plus a right-click Convert/Resize Studio, Space QuickLook, OCR, CLI, and MCP server.
 
 Updated: 2026-12-20. Canonical: https://sagethumbs.lunarwerx.com/vs/icaros/. Disclosure: published by LunarWerx, makers of SageThumbs 2K.
 
 | Feature | SageThumbs 2K | Icaros |
 |---|---|---|
-| Supported formats | 521 file types (image, RAW, PSD, CAD, 3D, video, comics, game-dev) | Video & select cover-art formats |
+| Supported formats | 521 file types (image, RAW, PSD, CAD, 3D, video, comics, game-dev) | 225 listed file types: video, images, camera RAW, ebooks, comics, album art |
 | Architecture & crash isolation | Crash-isolated, memory-safe Rust | Native C# / FFmpeg-based shell extension |
-| Photoshop PSD / Clip Studio .clip | Yes (full-resolution .clip compositing) | No |
-| Camera RAW (CR2, NEF, ARW, DNG) | Yes (36 extensions) | No |
-| Ebooks & comics (EPUB, CBZ, CBR) | Yes | CBZ/CBR basic cover |
+| Photoshop PSD / Clip Studio .clip | Yes (full-resolution .clip compositing) | PSD yes, .clip no |
+| Camera RAW (CR2, NEF, ARW, DNG) | Yes (36 extensions) | Yes (26 extensions) |
+| Ebooks & comics (EPUB, CBZ, CBR) | Yes | Yes |
 | Right-click Convert / Resize Studio | Yes (free at home) | No |
 | Space QuickLook / OCR / Screenshot | Optional Supporter ($2/mo or $20/yr; 14-day trial) | No |
 | CLI & MCP server | Yes (st2k CLI + st2k --mcp) | No |
@@ -18,7 +18,7 @@ Updated: 2026-12-20. Canonical: https://sagethumbs.lunarwerx.com/vs/icaros/. Dis
 | Commercial / work use | $5/mo or $50/yr per PC (subscription) | Free |
 
 ## Choose Icaros if...
-- Completely free for commercial/office PCs if you only need standard video thumbnails (MKV, WebM, FLV) and nothing else.
+- Completely free for commercial/office PCs if most of what you keep is video and you do not need the right-click tools.
 - Decades of community familiarity among pure video-collection organizers.
 
 ## Choose SageThumbs 2K if...

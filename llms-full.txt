@@ -179,17 +179,17 @@ per installation from LunarWerx (see Pricing above).
 
 # SageThumbs 2K vs Icaros
 
-Icaros is a free, well-known Windows shell extension focused primarily on video thumbnails and cover art. SageThumbs 2K adds crash-isolated Rust thumbnails for 521 file types (RAW, PSD, Clip Studio, CAD, 3D, ebooks, comics, Bink/Smacker game video), plus a right-click Convert/Resize Studio, Space QuickLook, OCR, CLI, and MCP server.
+Icaros is a free, well-known Windows shell extension. It began with video thumbnails and cover art, and since 4.0 it also covers photos, camera RAW, ebooks and comics. SageThumbs 2K adds crash-isolated Rust thumbnails for 521 file types (RAW, PSD, Clip Studio, CAD, 3D, ebooks, comics, Bink/Smacker game video), plus a right-click Convert/Resize Studio, Space QuickLook, OCR, CLI, and MCP server.
 
 Updated: 2026-12-20. Canonical: https://sagethumbs.lunarwerx.com/vs/icaros/. Disclosure: published by LunarWerx, makers of SageThumbs 2K.
 
 | Feature | SageThumbs 2K | Icaros |
 |---|---|---|
-| Supported formats | 521 file types (image, RAW, PSD, CAD, 3D, video, comics, game-dev) | Video & select cover-art formats |
+| Supported formats | 521 file types (image, RAW, PSD, CAD, 3D, video, comics, game-dev) | 225 listed file types: video, images, camera RAW, ebooks, comics, album art |
 | Architecture & crash isolation | Crash-isolated, memory-safe Rust | Native C# / FFmpeg-based shell extension |
-| Photoshop PSD / Clip Studio .clip | Yes (full-resolution .clip compositing) | No |
-| Camera RAW (CR2, NEF, ARW, DNG) | Yes (36 extensions) | No |
-| Ebooks & comics (EPUB, CBZ, CBR) | Yes | CBZ/CBR basic cover |
+| Photoshop PSD / Clip Studio .clip | Yes (full-resolution .clip compositing) | PSD yes, .clip no |
+| Camera RAW (CR2, NEF, ARW, DNG) | Yes (36 extensions) | Yes (26 extensions) |
+| Ebooks & comics (EPUB, CBZ, CBR) | Yes | Yes |
 | Right-click Convert / Resize Studio | Yes (free at home) | No |
 | Space QuickLook / OCR / Screenshot | Optional Supporter ($2/mo or $20/yr; 14-day trial) | No |
 | CLI & MCP server | Yes (st2k CLI + st2k --mcp) | No |
@@ -197,7 +197,7 @@ Updated: 2026-12-20. Canonical: https://sagethumbs.lunarwerx.com/vs/icaros/. Dis
 | Commercial / work use | $5/mo or $50/yr per PC (subscription) | Free |
 
 ## Choose Icaros if...
-- Completely free for commercial/office PCs if you only need standard video thumbnails (MKV, WebM, FLV) and nothing else.
+- Completely free for commercial/office PCs if most of what you keep is video and you do not need the right-click tools.
 - Decades of community familiarity among pure video-collection organizers.
 
 ## Choose SageThumbs 2K if...
@@ -223,23 +223,23 @@ Commercial use requires a per-PC Business subscription: US$5/month or US$50/year
 
 # SageThumbs 2K vs MysticThumbs
 
-MysticThumbs is a commercial Windows/macOS thumbnail generator targeting design studios. SageThumbs 2K is free for personal use on Windows 11/10, covers 521 file types in crash-isolated Rust, and includes a Convert/Resize Studio, Details pane metadata, QuickLook, OCR, CLI, and MCP server.
+MysticThumbs is a commercial Windows thumbnail generator sold as a perpetual licence. SageThumbs 2K is free for personal use on Windows 11/10, covers 521 file types in crash-isolated Rust, and includes a Convert/Resize Studio, Details pane metadata, QuickLook, OCR, CLI, and MCP server.
 
 Updated: 2026-12-20. Canonical: https://sagethumbs.lunarwerx.com/vs/mysticthumbs/. Disclosure: published by LunarWerx, makers of SageThumbs 2K.
 
 | Feature | SageThumbs 2K | MysticThumbs |
 |---|---|---|
-| Supported formats | 521 file types across 7 categories | Broad image/design formats |
+| Supported formats | 521 file types across 7 categories | 261 listed file types, mostly image and design |
 | Personal / home price | Free ($0, no account) | Paid after trial |
 | Commercial pricing | $5/mo or $50/yr per PC (subscription) | Commercial license per seat |
-| Operating systems | Windows 11 & 10 (64-bit x64 & ARM64) | Windows & macOS |
+| Operating systems | Windows 11 & 10 (64-bit x64 & ARM64) | Windows 11 & 10 (older version for 8 & 7) |
 | Crash isolation | Out-of-process, memory-safe Rust | Native shell extension |
 | Clip Studio / Bink / Unreal / 3D | Yes (.clip, .bik, .smk, .uasset, .vox, STL, GLB) | Check current format matrix |
 | Right-click Convert / Resize Studio | Built-in (free at home) | Basic conversion options |
 | CLI & MCP server | Yes (st2k CLI + st2k --mcp) | No MCP server |
 
 ## Choose MysticThumbs if...
-- Offers macOS support alongside Windows if your studio needs one vendor across both OSes.
+- You would rather pay once: its licences are perpetual, not a subscription.
 - Long-established commercial studio vendor history.
 
 ## Choose SageThumbs 2K if...

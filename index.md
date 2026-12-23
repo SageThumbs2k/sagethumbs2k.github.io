@@ -2,7 +2,7 @@
 
 > Windows 11 and Windows 10 File Explorer thumbnail extension and right-click media toolkit written in Rust. Adds crash-isolated thumbnails for 521 file types Windows cannot preview on its own, plus a tabbed Convert and Resize Studio, Space-bar Quick preview, OCR, colour picker, screenshot tool, CLI, and MCP server.
 
-Last updated: 2026-12-19. Current version: 7.0.0. Publisher: LunarWerx Studios (LunarWerx LLC).
+Last updated: 2026-12-22. Current version: 7.1.0. Publisher: LunarWerx Studios (LunarWerx LLC).
 Canonical URL: https://sagethumbs.lunarwerx.com/
 Pricing (machine-readable): https://sagethumbs.lunarwerx.com/pricing.md
 Download: https://github.com/LunarWerxs/SageThumbs-2k/releases/latest
@@ -36,7 +36,7 @@ SageThumbs 2K is a clean-room rebuild of Nikolay Raspopov's classic SageThumbs, 
 | Tool | Explorer thumbnails | Right-click convert/resize | Space-bar preview | Screen OCR | CLI / MCP |
 | --- | --- | --- | --- | --- | --- |
 | SageThumbs 2K | 521 formats (incl. RAW, PSD, HEIC, Bink/Smacker, 3D, CAD, comics) | Built-in tabbed Studio | Built-in (Supporter/Business) | Built-in (Supporter/Business) | `st2k` CLI + MCP server |
-| Icaros | FFmpeg video, cover art, media properties | No | No | No | No |
+| Icaros | 225 listed types: video, images, camera RAW, ebooks, comics | No | No | No | No |
 | MysticThumbs | Wide image coverage | Conversion included | QuickView for enabled images | No | No |
 | Original SageThumbs | GFL image formats | Basic right-click convert | Right-click preview | No | No |
 | Microsoft PowerToys | SVG and PDF | Separate Image Resizer | Separate Peek | Separate Text Extractor | No |
