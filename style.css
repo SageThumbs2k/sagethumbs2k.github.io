@@ -154,4 +154,5 @@ footer{display:flex;flex-wrap:wrap;gap:16px 60px;justify-content:space-between;t
   .cmp h3{font-size:28px;margin-top:48px}.nine tbody tr{grid-template-columns:repeat(5,1fr)}
   .key{padding-inline:.8em}#q{font-size:26px}.ans{gap:16px;align-items:start}.ans .big{width:72px;height:90px}.ans .big b{font-size:15px;bottom:20px}.ql-b{padding:8px}#out{min-height:0}.gets .btn{padding:0 18px}.swirl{width:900px;height:900px;right:-420px;top:-240px}.end .swirl{margin-left:-450px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media(max-width:520px){.nav .js-dl-primary{display:none}.nav{gap:10px}}
 @media(max-width:360px){.brand{font-size:17px;gap:8px}h1{font-size:40px}.nav{gap:12px}.btn-s{padding:0 13px}.sw{gap:8px;font-size:15px}}
