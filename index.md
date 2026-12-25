@@ -2,7 +2,7 @@
 
 > Windows 11 and Windows 10 File Explorer thumbnail extension and right-click media toolkit written in Rust. Adds crash-isolated thumbnails for 521 file types Windows cannot preview on its own, plus a tabbed Convert and Resize Studio, Space-bar Quick preview, OCR, colour picker, screenshot tool, CLI, and MCP server.
 
-Last updated: 2026-12-22. Current version: 7.1.0. Publisher: LunarWerx Studios (LunarWerx LLC).
+Last updated: 2026-12-25. Current version: 8.0.0. Publisher: LunarWerx Studios (LunarWerx LLC).
 Canonical URL: https://sagethumbs.lunarwerx.com/
 Pricing (machine-readable): https://sagethumbs.lunarwerx.com/pricing.md
 Download: https://github.com/LunarWerxs/SageThumbs-2k/releases/latest
